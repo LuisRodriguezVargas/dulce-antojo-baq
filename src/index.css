@@ -1,0 +1,221 @@
+/* ── Dulce Antojo BAQ — Global Styles ── */
+
+:root {
+  --blush: #E8A0B0;
+  --blush-light: #F5D0DA;
+  --blush-lighter: #FBE8ED;
+  --blush-dark: #C9748A;
+  --charcoal: #2A2A2A;
+  --charcoal-light: #4A4A4A;
+  --charcoal-muted: #7A7A7A;
+  --cream: #FDF8F6;
+  --cream-warm: #FAF0EE;
+  --cream-deep: #F5E8E4;
+  --gold: #C9A96E;
+  --gold-light: #E8D5A8;
+  --gold-dark: #A88548;
+  --white: #FFFFFF;
+
+  --font-script: 'Dancing Script', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 24px rgba(42, 42, 42, 0.07);
+  --shadow-lift: 0 12px 40px rgba(42, 42, 42, 0.13);
+  --shadow-blush: 0 8px 32px rgba(232, 160, 176, 0.3);
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--charcoal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  border: none;
+  outline: none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 3px; }
+
+/* ── Selection ── */
+::selection { background: var(--blush-light); color: var(--charcoal); }
+
+/* ── Utility ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--charcoal-muted);
+  font-weight: 300;
+  font-style: italic;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--charcoal);
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--blush-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blush);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--charcoal);
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid var(--charcoal);
+  transition: all var(--transition);
+}
+
+.btn-secondary:hover {
+  background: var(--charcoal);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+}
+
+.btn-gold:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 169, 110, 0.4);
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ── Marble Texture (CSS) ── */
+.marble-bg {
+  background-color: #f9eef2;
+  background-image:
+    radial-gradient(ellipse at 15% 35%, rgba(232, 160, 176, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(201, 169, 110, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 55% 80%, rgba(232, 160, 176, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 75%, rgba(245, 208, 218, 0.4) 0%, transparent 40%),
+    radial-gradient(ellipse at 30% 90%, rgba(201, 169, 110, 0.08) 0%, transparent 35%);
+}
+
+/* ── Divider ── */
+.divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blush), var(--gold));
+  border-radius: 2px;
+  margin: 1rem auto 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .section { padding: 4rem 0; }
+  .container { padding: 0 1.25rem; }
+}

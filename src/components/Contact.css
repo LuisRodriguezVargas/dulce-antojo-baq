@@ -1,0 +1,196 @@
+/* ── Contact ── */
+.contact-section {
+  background: var(--cream-warm);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.form-input {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 1.5px solid rgba(232, 160, 176, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  width: 100%;
+}
+
+.form-input::placeholder { color: var(--charcoal-muted); opacity: 0.5; }
+
+.form-input:focus {
+  border-color: var(--blush);
+  box-shadow: 0 0 0 3px rgba(232, 160, 176, 0.15);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A7A7A' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact-submit {
+  align-self: flex-start;
+  min-width: 220px;
+  justify-content: center;
+  transition: all var(--transition), background 0.5s ease;
+}
+
+.contact-submit.success {
+  background: #25D366;
+}
+
+/* Info card */
+.contact-info-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(232, 160, 176, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-info-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+/* Links */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+
+.contact-link:hover {
+  background: var(--cream-warm);
+  transform: translateX(4px);
+}
+
+.contact-link.location { cursor: default; }
+.contact-link.location:hover { transform: none; background: transparent; }
+
+.contact-link-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-link.wa .contact-link-icon { background: rgba(37, 211, 102, 0.12); color: #25D366; }
+.contact-link.ig .contact-link-icon { background: rgba(193, 53, 132, 0.1); color: #C13584; }
+.contact-link.email .contact-link-icon { background: rgba(232, 160, 176, 0.15); color: var(--blush-dark); }
+.contact-link.location .contact-link-icon { background: rgba(201, 169, 110, 0.12); color: var(--gold); }
+
+.contact-link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.contact-link-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.contact-link-value {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+/* Hours */
+.contact-hours {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(232, 160, 176, 0.2);
+}
+
+.hours-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--charcoal-muted);
+  margin-bottom: 0.25rem;
+}
+
+.hours-text {
+  font-size: 0.9rem;
+  color: var(--charcoal);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+  .contact-submit { align-self: stretch; }
+}

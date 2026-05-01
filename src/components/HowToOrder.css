@@ -1,0 +1,140 @@
+/* ── How To Order ── */
+.orders-section {
+  background: var(--cream-warm);
+  position: relative;
+  overflow: hidden;
+}
+
+.orders-section::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 160, 176, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.orders-section::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Steps grid */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: calc(12.5% + 0.5rem);
+  right: calc(12.5% + 0.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--blush-light), var(--gold-light), var(--blush-light));
+  z-index: 0;
+}
+
+/* Step card */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--blush-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--blush-dark);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.step-card:hover .step-number {
+  background: var(--blush);
+  color: var(--white);
+  border-color: var(--blush);
+  box-shadow: var(--shadow-blush);
+  transform: scale(1.08);
+}
+
+.step-connector {
+  display: none;
+}
+
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.2;
+}
+
+.step-desc {
+  font-size: 0.88rem;
+  color: var(--charcoal-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* CTA */
+.orders-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.orders-note {
+  font-size: 0.82rem;
+  color: var(--charcoal-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 3rem;
+  }
+  .steps-grid::before { display: none; }
+}
+
+@media (max-width: 560px) {
+  .steps-grid { grid-template-columns: 1fr; gap: 2rem; }
+}

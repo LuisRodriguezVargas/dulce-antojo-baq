@@ -1,0 +1,114 @@
+/* ── Events ── */
+.events-section {
+  position: relative;
+}
+
+/* Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(232, 160, 176, 0.2);
+  text-align: center;
+  transition: all var(--transition);
+  cursor: default;
+}
+
+.event-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-blush);
+  border-color: var(--blush-light);
+}
+
+.event-icon {
+  font-size: 2.5rem;
+  transition: transform var(--transition);
+}
+
+.event-card:hover .event-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+.event-name {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.2;
+}
+
+/* Quote */
+.events-quote {
+  text-align: center;
+  padding: 3rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+blockquote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-style: italic;
+  color: var(--charcoal);
+  line-height: 1.5;
+  max-width: 680px;
+  position: relative;
+}
+
+.quote-text::before {
+  content: '"';
+  font-size: 5rem;
+  font-family: var(--font-script);
+  color: var(--blush-light);
+  position: absolute;
+  top: -2rem;
+  left: -1.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+blockquote cite {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* CTA */
+.events-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .events-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .events-grid { grid-template-columns: repeat(2, 1fr); }
+  .events-quote { padding: 2rem 1rem; }
+  .quote-text::before { display: none; }
+}
